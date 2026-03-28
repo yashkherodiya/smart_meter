@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltPulse AI | Smart Grid Predictive Maintenance</title>
+    <meta name="description" content="VoltPulse AI is an enterprise-grade predictive maintenance and real-time telemetry analytics platform for smart meter infrastructure using machine learning.">
+    <meta name="keywords" content="smart meter analytics, predictive maintenance, grid telemetry, VoltPulse AI, machine learning fault detection, power grid AI">
+    <!-- Use Inter font for a standard, clean industry look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <h2>VoltPulse <span>AI</span></h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    Overview
+                </a>
+                <a href="#" class="nav-item" data-target="predictor">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+                    Diagnostics
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot healthy"></span>
+                    <span id="api-status">Connecting...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Overview / Dashboard -->
+            <div id="dashboard" class="page-view active">
+                <header class="page-header">
+                    <div>
+                        <h1>VoltPulse AI Control Center</h1>
+                        <p class="text-muted">Real-time telemetry and network health metrics powered by predictive machine learning.</p>
+                    </div>
+                </header>
+
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="card metric-card">
+                        <h3 class="metric-label">Processed Readings</h3>
+                        <div class="metric-value" id="val-total">-</div>
+                        <p class="metric-desc">Total network logs</p>
+                    </div>
+                    <div class="card metric-card">
+                        <h3 class="metric-label">System Fault Rate</h3>
+                        <div class="metric-value">
+                            <span id="val-fault-rate">-</span>
+                            <span class="metric-badge danger" id="val-faults">- faults</span>
+                        </div>
+                        <p class="metric-desc">Percentage of anomalous readings</p>
+                    </div>
+                    <div class="card metric-card">
+                        <h3 class="metric-label">Average Load</h3>
+                        <div class="metric-value" id="val-avg-cons">- <span class="unit">kWh</span></div>
+                        <p class="metric-desc">Network-wide hourly moving average</p>
+                    </div>
+                    <div class="card metric-card">
+                        <h3 class="metric-label">Voltage Anomalies</h3>
+                        <div class="metric-value" id="val-anomalies">-</div>
+                        <p class="metric-desc">Readings outside 215V - 245V threshold</p>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <!-- Live Telemetry -->
+                    <div class="card col-span-2">
+                        <div class="card-header">
+                            <h3>Live Telemetry Stream</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Node ID</th>
+                                        <th class="text-right">Load (kWh)</th>
+                                        <th class="text-right">Voltage (V)</th>
+                                        <th class="text-right">Current (A)</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="telemetry-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Top Consumers -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Highest Load Nodes</h3>
+                        </div>
+                        <div class="list-container" id="users-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagnostics / Predictor -->
+            <div id="predictor" class="page-view hidden">
+                <header class="page-header">
+                    <div>
+                        <h1>Diagnostic Engine</h1>
+                        <p class="text-muted">Run real-time neural network predictions on target node parameters.</p>
+                    </div>
+                </header>
+                
+                <div class="predictor-layout">
+                    <!-- Controls -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Input Parameters</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="form-group">
+                                <label for="cons-slider">
+                                    <span>Consumption Load</span>
+                                    <span class="value-display"><span id="cons-val">25.0</span> kWh</span>
+                                </label>
+                                <input type="range" class="range-slider" id="cons-slider" min="0" max="80" step="0.5" value="25.0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="volt-slider">
+                                    <span>Line Voltage</span>
+                                    <span class="value-display"><span id="volt-val">230.0</span> V</span>
+                                </label>
+                                <input type="range" class="range-slider" id="volt-slider" min="190" max="270" step="1.0" value="230.0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="curr-slider">
+                                    <span>Current Draw</span>
+                                    <span class="value-display"><span id="curr-val">15.0</span> A</span>
+                                </label>
+                                <input type="range" class="range-slider" id="curr-slider" min="0" max="50" step="0.5" value="15.0">
+                            </div>
+
+                            <button id="btn-predict" class="btn btn-primary w-full mt-4">Run Diagnostic</button>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Analysis Result</h3>
+                        </div>
+                        <div id="result-box" class="card-content result-content empty">
+                            <div class="result-placeholder">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="text-muted"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                                <p>Adjust parameters and run diagnostic to see results.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
